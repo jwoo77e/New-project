@@ -1,10 +1,10 @@
 # AI Control Hub — Mac mini
 
-## Current deployment (2026-11-19)
+## Current deployment (2026-11-24)
 
 - Office URL: **http://192.168.0.15:4176/**.
 - Host: `riskzero@192.168.0.15`; Apple M4 Pro, macOS, native Node.js.
-- Application: `/Users/riskzero/aihub/current` points to `releases/20261119-november-week3-v2`. Previous releases, including `releases/20261112-executive-plans`, `releases/20261112-november-alignment`, `releases/20261112-november-week2`, `releases/20261109-api-usage-sync-v2`, `releases/20261105-november-week1-cost`, `releases/20261103-october-card-cost` and the initial `releases/20261105-november-week1`, are retained for rollback.
+- Application: `/Users/riskzero/aihub/current` points to `releases/20261124-profile-evidence`. Previous releases, including `releases/20261119-november-week3-v2`, `releases/20261112-executive-plans`, `releases/20261112-november-alignment`, `releases/20261112-november-week2`, `releases/20261109-api-usage-sync-v2`, `releases/20261105-november-week1-cost`, `releases/20261103-october-card-cost` and the initial `releases/20261105-november-week1`, are retained for rollback.
 - LaunchDaemon: `/Library/LaunchDaemons/kr.riskzero.aihub.plist`, label `kr.riskzero.aihub`.
 - Listener is bound to `192.168.0.15`. Only actual TCP peers in `192.168.0.0/24` and loopback are allowed. Forwarded headers do not grant access.
 - Config: `/Users/riskzero/aihub/secrets/runtime.env` (0600), linked as `.env.local` inside the release. Do not put it in source control or a public directory.
@@ -15,6 +15,12 @@
 **Railway is controlled by the user.** The user said they would stop it manually in Railway Console after checking the new service. Do not stop, redeploy, remove, or alter Railway as part of Mac mini maintenance. Its health URL returned HTTP 404 on October 28; the cause was not investigated in this API refresh task. Git push alone still does not deploy a new Mac mini release.
 
 The user deferred DNS, then authorized public-IP access on October 24. The user will configure the router personally. See the pending public-IP preparation below. `aihub.riskzero.ai:8443` was discussed but is not configured. Existing Way 2.0, its Caddy settings, DNS and containers remain unchanged. On October 26 the user edited API credentials directly in `runtime.env`; the validated results are below.
+
+## Daily individual profile evidence (2026-11-24)
+
+The existing 21:00 KST Drive collector now also summarizes Kim Jaewoo’s dated Claude session folders. The selected month uses the session folder date for prompt topics and outputs. The file trend continues to count Drive creation dates in KST. The dashboard retains curated historical months. Only the aggregate categories and representative file descriptions enter the trend snapshot.
+
+On November 24 the six-root inventory reconciled 53,046 files. Kim Jaewoo had 841 files created in November. The November 1–23 archive contained 166 prompt files in seven categories and 474 output/support files. Five representative files were verified in their dated output folders. The deployment manifest and rollback release are recorded in `~/aihub/backups/20261124-profile-evidence/verification.json` on the Mac mini.
 
 ## November week-three individual activity (2026-11-19)
 

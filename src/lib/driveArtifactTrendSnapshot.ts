@@ -1,3 +1,5 @@
+import type { IndividualProfileMonthlyInsight } from "../data/individualProfileData";
+
 export type DriveArtifactTrendSnapshot = {
   version: 1;
   source: {
@@ -14,6 +16,7 @@ export type DriveArtifactTrendSnapshot = {
     folderId: string;
     folderUrl: string;
     artifacts: [];
+    monthlyInsights?: Record<string, IndividualProfileMonthlyInsight>;
     inventory: {
       fileCount: number;
       directFileCount: number;
@@ -33,6 +36,20 @@ export type DriveArtifactTrendSnapshot = {
   };
 };
 
+function isGeneratedMonthlyInsight(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  const data = value as Partial<IndividualProfileMonthlyInsight>;
+  return typeof data.topicTitle === "string" && typeof data.topicBasisLabel === "string" &&
+    typeof data.outputMetricLabel === "string" && typeof data.outputMetricDetail === "string" &&
+    Number.isSafeInteger(data.outputMetricValue) && Number(data.outputMetricValue) >= 0 &&
+    Array.isArray(data.promptTopics) && data.promptTopics.every(topic =>
+      topic && typeof topic.label === "string" && typeof topic.color === "string" &&
+      Number.isSafeInteger(topic.count) && topic.count > 0 && typeof topic.description === "string" &&
+      Array.isArray(topic.examples) && topic.examples.every(example => typeof example === "string")) &&
+    Array.isArray(data.highlights) && data.highlights.every(item => item &&
+      [item.title, item.category, item.summary, item.result].every(field => typeof field === "string"));
+}
+
 export function isDriveArtifactTrendSnapshot(value: unknown): value is DriveArtifactTrendSnapshot {
   if (!value || typeof value !== "object") return false;
   const snapshot = value as Partial<DriveArtifactTrendSnapshot>;
@@ -44,6 +61,9 @@ export function isDriveArtifactTrendSnapshot(value: unknown): value is DriveArti
   let repositoryFiles = 0;
   for (const repository of snapshot.repositories) {
     if (!repository?.owner || !repository.inventory) return false;
+    const insights = repository.monthlyInsights;
+    if (insights !== undefined && (!insights || typeof insights !== "object" || Array.isArray(insights) ||
+      !Object.entries(insights).every(([month, insight]) => /^\d{4}-(0[1-9]|1[0-2])$/.test(month) && isGeneratedMonthlyInsight(insight)))) return false;
     const inventory = repository.inventory;
     if (!Array.isArray(inventory.dailyCounts)) return false;
     if (

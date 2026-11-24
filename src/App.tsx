@@ -5481,9 +5481,10 @@ function IndividualProfileView({
   const activityMetricLabel = usesLiveDriveTrend
     ? "Drive 저장 파일"
     : profile.drive.activityMetricLabel ?? "Drive 프롬프트";
+  const monthActivityMeasured = usesLiveDriveTrend || profile.monthlyPromptCounts.some(item => item.month === selectedMonth);
   const activityMetricDetail = hasSelectedMonthDriveActivity
     ? `${numberFormat.format(selectedMonthActiveDays)}일 활동 · ${usesLiveDriveTrend ? `${driveTrendSnapshot?.source.collectedAt} 재귀 집계` : profile.drive.activityMetricDetail ?? `응답 연결 ${numberFormat.format(profile.drive.pairedSessions)}건`}`
-    : `${fullMonthLabel(selectedMonth)} 원천 활동 수집 없음`;
+    : monthActivityMeasured ? `${fullMonthLabel(selectedMonth)} 수집 범위 내 0건` : `최근 자료 범위 · ${profile.drive.period}`;
   const trendTitle = `${fullMonthLabel(selectedMonth)} 일별 ${usesLiveDriveTrend ? "Drive 저장 파일" : profile.drive.trendSeriesLabel ?? "프롬프트"} 추이`;
   const trendSeriesLabel = usesLiveDriveTrend ? "저장 파일" : profile.drive.trendSeriesLabel ?? "프롬프트";
   const sourceLinks = profile.sourceLinks ?? [
@@ -5500,7 +5501,8 @@ function IndividualProfileView({
     : null;
   const selectedMonthlyInsight =
     profile.monthlyInsights?.[selectedMonth] ??
-    legacyMonthlyInsight;
+    legacyMonthlyInsight ??
+    trendRepository?.monthlyInsights?.[selectedMonth] ?? null;
   const outputMetricLabel =
     selectedMonthlyInsight?.outputMetricLabel ??
     profile.drive.outputMetricLabel ??
@@ -5528,7 +5530,6 @@ function IndividualProfileView({
     trendRepository?.inventory.folderCount ?? profile.drive.childFolderCount;
   const sourceScannedFolderCount =
     sourceChildFolderCount + (profile.drive.rootFolderCount ?? 1);
-  const periodInsightsAvailable = selectedMonthlyInsight !== null;
   const periodPromptTopics = selectedMonthlyInsight?.promptTopics ?? [];
   const periodHighlights = selectedMonthlyInsight?.highlights ?? [];
   const periodTopicTitle = selectedMonthlyInsight?.topicTitle ?? `${fullMonthLabel(selectedMonth)} 대화·프롬프트 업무 영역`;
@@ -5537,6 +5538,14 @@ function IndividualProfileView({
       ? `${fullMonthLabel(selectedMonth)} Drive 저장 파일 ${numberFormat.format(selectedMonthPromptCount)}건 기준`
       : legacyMonthlyInsight?.topicBasisLabel ??
         profile.drive.topicBasisLabel ?? `본문 분석 ${profile.drive.promptFiles}건`);
+  const monthSourceLabel = usesLiveDriveTrend
+    ? `Drive 저장 파일 ${numberFormat.format(selectedMonthPromptCount)}개`
+    : "월별 자료 미등록";
+  const monthEvidenceNote = usesLiveDriveTrend
+    ? hasSelectedMonthDriveActivity
+      ? "저장 파일 수는 집계됐지만 해당 월의 세션 분석 자료가 없습니다."
+      : "선택한 달에 이 Drive 저장소에서 새로 생성된 파일이 없습니다."
+    : `선택한 달의 자료가 등록되지 않았습니다. 기존 자료 범위는 ${profile.drive.period}입니다.`;
   const maxTopicCount = Math.max(...periodPromptTopics.map((topic) => topic.count), 1);
   const recentPromptTrend = selectedMonthDailyCounts.map((item) => ({
     ...item,
@@ -5592,13 +5601,14 @@ function IndividualProfileView({
         </article>
         <article>
           <span><Bot size={17} />{activityMetricLabel}</span>
-          <strong>{numberFormat.format(selectedMonthPromptCount)}건</strong>
+          <strong>{monthActivityMeasured ? `${numberFormat.format(selectedMonthPromptCount)}건` : "미수집"}</strong>
           <small>{activityMetricDetail}</small>
         </article>
         <article>
           <span><FileText size={17} />{outputMetricLabel}</span>
           <strong>{numberFormat.format(outputMetricValue)}{outputMetricUnit}</strong>
-          <small>{outputMetricDetail}</small>
+          <small>{!selectedMonthlyInsight?.outputMetricLabel && !profile.drive.useSelectedMonthActivityAsOutput
+            ? `${profile.drive.period} 자료 · ${outputMetricDetail}` : outputMetricDetail}</small>
         </article>
         <article>
           <span><Gauge size={17} />{fullMonthLabel(selectedMonth)} 측정 상태</span>
@@ -5708,7 +5718,7 @@ function IndividualProfileView({
             </ResponsiveContainer>
           </div>
         ) : (
-          <p className="empty-state">{fullMonthLabel(selectedMonth)}에는 이 Drive 원천에서 수집된 활동이 없습니다.</p>
+          <p className="empty-state">{monthEvidenceNote}</p>
         )}
       </section>
 
@@ -5719,9 +5729,7 @@ function IndividualProfileView({
             <h2>{periodTopicTitle}</h2>
           </div>
           <span className="state-pill neutral">
-            {periodInsightsAvailable
-              ? periodTopicBasisLabel
-              : "기간별 분류 원천 수집중"}
+            {selectedMonthlyInsight ? periodTopicBasisLabel : monthSourceLabel}
           </span>
         </div>
         <div className="individual-profile-topic-grid">
@@ -5737,8 +5745,8 @@ function IndividualProfileView({
               <small>{topic.examples.join(" · ")}</small>
             </article>
           ))}
-          {!periodInsightsAvailable && (
-            <p className="empty-state">{fullMonthLabel(selectedMonth)} 대화·프롬프트 업무 영역 분류 원천 수집중</p>
+          {periodPromptTopics.length === 0 && (
+            <p className="empty-state">{selectedMonthlyInsight ? "해당 월의 날짜별 세션에 분류할 프롬프트 파일이 없습니다." : monthEvidenceNote}</p>
           )}
         </div>
       </section>
@@ -5749,8 +5757,8 @@ function IndividualProfileView({
             <span className="eyebrow">Output Highlights</span>
             <h2>대표 결과물</h2>
           </div>
-          <span className={`state-pill ${periodInsightsAvailable ? "warning" : "neutral"}`}>
-            {periodInsightsAvailable ? "성과 검증 대기" : "기간별 원천 수집중"}
+          <span className={`state-pill ${periodHighlights.length ? "warning" : "neutral"}`}>
+            {periodHighlights.length ? "성과 검증 대기" : monthSourceLabel}
           </span>
         </div>
         <div className="individual-profile-highlight-list">
@@ -5765,8 +5773,8 @@ function IndividualProfileView({
               </div>
             </article>
           ))}
-          {!periodInsightsAvailable && (
-            <p className="empty-state">{fullMonthLabel(selectedMonth)} 대표 결과물 원천 수집중</p>
+          {periodHighlights.length === 0 && (
+            <p className="empty-state">{selectedMonthlyInsight ? "해당 월의 세션에서 대표 결과물로 표시할 파일을 확인하지 못했습니다." : monthEvidenceNote}</p>
           )}
         </div>
       </section>

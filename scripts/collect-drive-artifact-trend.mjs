@@ -1,3 +1,4 @@
+import { buildSessionMonthlyInsights } from "./drive-session-insights.mjs";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -10,13 +11,14 @@ import {
 } from "./collect-drive-zip-artifacts.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sessionArchiveRootId = "1Q2OorOdMlPn8xRBzuHWyY5kqGHxRYpPZ";
 const folderMimeType = "application/vnd.google-apps.folder";
 const kstOffsetMs = 9 * 60 * 60 * 1000;
 
 export const defaultDriveTrendRepositories = [
   {
     owner: "김재우",
-    folderId: "1Q2OorOdMlPn8xRBzuHWyY5kqGHxRYpPZ",
+    folderId: sessionArchiveRootId,
     folderUrl:
       "https://drive.google.com/drive/folders/1Q2OorOdMlPn8xRBzuHWyY5kqGHxRYpPZ?usp=drive_link",
   },
@@ -127,6 +129,7 @@ export async function scanDriveRepository({
         name: childName,
         createdTime: child.createdTime ?? "",
         depth: folder.depth,
+        ...(folderId === sessionArchiveRootId ? { folderPath: folder.path } : {}),
       });
     }
   }
@@ -172,6 +175,9 @@ export function buildDriveArtifactTrendSnapshot({
       folderId: scan.folderId,
       folderUrl: scan.folderUrl,
       artifacts: [],
+      ...(scan.folderId === sessionArchiveRootId
+        ? { monthlyInsights: buildSessionMonthlyInsights(scan.files, collectedDate) }
+        : {}),
       inventory: {
         fileCount: scan.files.length,
         directFileCount,
