@@ -23,7 +23,7 @@ describe("initialAiToolApprovalData", () => {
       }
     }
     expect(approvalMonthlyTotalsForMonth(initialAiToolApprovalData, "2026-10").monthlyKrw).toBe(7_849_251.15);
-    expect(approvalMonthlyTotalsForMonth(initialAiToolApprovalData, "2026-11").monthlyKrw).toBe(7_834_401.15);
+    expect(approvalMonthlyTotalsForMonth(initialAiToolApprovalData, "2026-11").monthlyKrw).toBe(8_020_026.15);
   });
   it("uses the assigned company email for each named approval account", () => {
     const accountsByOwner = (owner: string) => initialAiToolApprovalData.records
@@ -261,8 +261,8 @@ describe("initialAiToolApprovalData", () => {
     expect(october.count).toBe(september.count + 3);
     expect(october.monthlyUsd - september.monthlyUsd).toBeCloseTo(275, 2);
     expect(october.monthlyKrw - september.monthlyKrw).toBeCloseTo(408375, 2);
-    expect(november.monthlyUsd - october.monthlyUsd).toBeCloseTo(-10, 2);
-    expect(november.monthlyKrw - october.monthlyKrw).toBeCloseTo(-14_850, 2);
+    expect(november.monthlyUsd - october.monthlyUsd).toBeCloseTo(115, 2);
+    expect(november.monthlyKrw - october.monthlyKrw).toBeCloseTo(170_775, 2);
   });
 
   it("adds Kim Gihwan as Smart Service Standard without backdating billing", () => {
@@ -444,7 +444,10 @@ describe("initialAiToolApprovalData", () => {
     });
   });
 
-  it("replaces Park Sujin's Claude seat with ChatGPT Business Standard", () => {
+  it("adds one Claude Premium seat for Park Sujin from November alongside ChatGPT Standard", () => {
+    expect(approvalMonthlyTotalsForMonth(initialAiToolApprovalData, "2026-10").records
+      .filter(record => record.account === "sjpark@riskzero.kr").map(record => record.tool))
+      .toEqual(["chatGPT Business Plan Standard"]);
     expect(
       initialAiToolApprovalData.records.filter((record) => record.account === "sjpark@riskzero.kr"),
     ).toEqual([
@@ -457,6 +460,10 @@ describe("initialAiToolApprovalData", () => {
         monthlyKrw: 37_125,
         startMonth: "2026-09",
         paymentMethod: "AI 전용 카드",
+      }),
+      expect.objectContaining({
+        category: "Claude", tool: "Claude Team Plan Premium", startMonth: "2026-11",
+        monthlyUsd: 125, monthlyKrw: 185_625,
       }),
     ]);
   });
@@ -517,9 +524,9 @@ describe("initialAiToolApprovalData", () => {
         (item) => item.key === "Claude Team Plan Premium",
       ),
     ).toMatchObject({
-      count: 12,
-      monthlyUsd: 1_500,
-      monthlyKrw: 2_227_500,
+      count: 13,
+      monthlyUsd: 1_625,
+      monthlyKrw: 2_413_125,
     });
     expect(
       initialAiToolApprovalData.toolSummary.find(
@@ -532,8 +539,8 @@ describe("initialAiToolApprovalData", () => {
     });
     expect(initialAiToolApprovalData.toolSummary.find((item) => item.key === "Claude Pro Max 5")).toBeUndefined();
     expect(initialAiToolApprovalData.toolSummary.find((item) => item.key === "Claude Pro Max 20")).toBeUndefined();
-    expect(initialAiToolApprovalData.totalMonthlyUsd).toBe(4_265.59);
-    expect(initialAiToolApprovalData.totalMonthlyKrw).toBe(7_834_401.15);
+    expect(initialAiToolApprovalData.totalMonthlyUsd).toBe(4_390.59);
+    expect(initialAiToolApprovalData.totalMonthlyKrw).toBe(8_020_026.15);
   });
 
   it("keeps category and payment totals aligned with the updated total", () => {
@@ -544,9 +551,9 @@ describe("initialAiToolApprovalData", () => {
     expect(
       initialAiToolApprovalData.categorySummary.find((item) => item.key === "Claude"),
     ).toMatchObject({
-      count: 38,
-      monthlyUsd: 2_150,
-      monthlyKrw: 3_192_750,
+      count: 39,
+      monthlyUsd: 2_275,
+      monthlyKrw: 3_378_375,
     });
     expect(
       initialAiToolApprovalData.categorySummary.find((item) => item.key === "ChatGPT"),
@@ -555,9 +562,9 @@ describe("initialAiToolApprovalData", () => {
       monthlyUsd: 1_740,
       monthlyKrw: 2_583_900,
     });
-    expect(initialAiToolApprovalData.totalAccounts).toBe(68);
-    expect(initialAiToolApprovalData.aiDedicatedCardAccounts).toBe(68);
-    expect(initialAiToolApprovalData.aiDedicatedCardKrw).toBe(7_834_401.15);
+    expect(initialAiToolApprovalData.totalAccounts).toBe(69);
+    expect(initialAiToolApprovalData.aiDedicatedCardAccounts).toBe(69);
+    expect(initialAiToolApprovalData.aiDedicatedCardKrw).toBe(8_020_026.15);
     expect(
       initialAiToolApprovalData.paymentSummary.find((item) => item.key === "계약 고정비"),
     ).toBeUndefined();
@@ -600,7 +607,7 @@ describe("initialAiToolApprovalData", () => {
     for (const expected of [
       { key: "전략실", count: 3, monthlyUsd: 360.12, monthlyKrw: 534_778.2 },
       { key: "기술연구소", count: 7, monthlyUsd: 660.12, monthlyKrw: 980_278.2 },
-      { key: "플랫폼개발", count: 34, monthlyUsd: 2_425, monthlyKrw: 5_101_125 },
+      { key: "플랫폼개발", count: 35, monthlyUsd: 2_550, monthlyKrw: 5_286_750 },
     ]) {
       expect(initialAiToolApprovalData.departmentSummary.find(
         (department) => department.key === expected.key,
@@ -648,10 +655,10 @@ describe("initialAiToolApprovalData", () => {
       monthlyKrw: 222_750,
     });
     expect(summary.people.find((person) => person.name === "박수진 과장")).toMatchObject({
-      itemCount: 1,
-      tools: ["chatGPT Business Plan Standard"],
-      monthlyUsd: 25,
-      monthlyKrw: 37_125,
+      itemCount: 2,
+      tools: ["chatGPT Business Plan Standard", "Claude Team Plan Premium"],
+      monthlyUsd: 150,
+      monthlyKrw: 222_750,
     });
     expect(summary.people.find((person) => person.name === "윤영관 과장")).toMatchObject({
       itemCount: 2,
@@ -756,7 +763,7 @@ describe("initialAiToolApprovalData", () => {
     });
     for (const month of ["2026-11", "2026-12"]) {
       expect(approvalMonthlyTotalsForMonth(initialAiToolApprovalData, month)).toMatchObject({
-        count: 68, monthlyUsd: 4_265.59, monthlyKrw: 7_834_401.15,
+        count: 69, monthlyUsd: 4_390.59, monthlyKrw: 8_020_026.15,
       });
     }
   });

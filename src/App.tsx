@@ -4107,7 +4107,7 @@ function monthlyCodeDensitySamplesForUser(
     const usage = spendPeriod?.users[user.email];
     if (usage?.codeLines === null) return [];
     const claudeLines = claudeCodeLinesForMonth(user.email, month);
-    const claudeUnused = isConfirmedClaudeNonUsage(user.email, {...usage, codeLines: claudeLines});
+    const claudeUnused = isConfirmedClaudeNonUsage(user.email, individualMonthlyRange(month).endDate, {...usage, codeLines: claudeLines});
     const codeSource = individualUtilizationData.source.codeLines.find((item) => item.month === month);
     if (!spendPeriod || (!usage && !claudeUnused) || (!codeSource && !spendPeriod.weeklyRollup)) return [];
     const coverage = claudeMonthlyCoverage(user.email, month);
@@ -4147,7 +4147,7 @@ function weeklyCodeDensitySamplesForUser(
     const usage = period?.users[email];
     if (usage?.codeLinesCollected === false) return [];
     if (!period) return [];
-    if (isConfirmedClaudeNonUsage(email, usage)) {
+    if (isConfirmedClaudeNonUsage(email, period.endDate, usage)) {
       const codex = codexUsageForRange(email, period.startDate, period.endDate);
       return [{key: week, label: period.label, codeLines: codex.codeLines,
         totalTokens: codex.tokens, periodAligned: codex.complete && codex.periodAligned}];
@@ -4841,7 +4841,7 @@ function AdoptionView({
         const evaluation = user.monthEvaluations[selectedMonth];
         const monthlySpend = selectedMonthlySpend?.users[user.email] ?? null;
         const weeklyUsage = selectedWeeklyUsage?.users[user.email] ?? null;
-        const claudeUnused = isConfirmedClaudeNonUsage(user.email, {
+        const claudeUnused = isConfirmedClaudeNonUsage(user.email, periodEndDate, {
           ...(isWeekly ? weeklyUsage : monthlySpend),
           codeLines: isWeekly ? weeklyUsage?.codeLines : claudeCodeLinesForMonth(user.email, selectedMonth),
         });
@@ -5341,7 +5341,7 @@ function IndividualGitlabProfileView({
   const claudeUsage = weeklyPeriod ? weeklyPeriod.users[user.email] ?? null : monthlySpend;
   const codeLinesPending = weeklyPeriod ? weeklyPeriod.users[user.email]?.codeLinesCollected === false : monthlySpend?.codeLines === null;
   const claudeCodeLines = codeLinesPending ? null : weeklyPeriod ? weeklyPeriod.users[user.email]?.codeLines ?? null : claudeCodeLinesForMonth(user.email, selectedMonth);
-  const claudeUnused = isConfirmedClaudeNonUsage(user.email, {...claudeUsage, codeLines: claudeCodeLines});
+  const claudeUnused = isConfirmedClaudeNonUsage(user.email, endDate, {...claudeUsage, codeLines: claudeCodeLines});
   const codex = codexUsageForRange(user.email, startDate, endDate);
   const metricsMeasured = isIndividualPeriodMeasured(user, claudeUsage);
   const combined = combinedAiUsage(

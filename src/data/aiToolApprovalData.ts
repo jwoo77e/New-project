@@ -695,6 +695,19 @@ const records: AiToolApprovalRecord[] = [
     paymentMethod: "AI 전용 카드",
     note: "",
   },
+  {
+    no: 40,
+    category: "Claude",
+    tool: "Claude Team Plan Premium",
+    account: "sjpark@riskzero.kr",
+    owner: "박수진 과장 / 플랫폼개발",
+    department: "플랫폼개발",
+    monthlyUsd: 125,
+    monthlyKrw: 185625,
+    startMonth: "2026-11",
+    paymentMethod: "AI 전용 카드",
+    note: "2026-11-24 사내 대시보드 좌석 배정 · 11월부터 월 고정비 예산에 반영",
+  },
 ];
 
 // The seat remains in past plan comparisons, but is absent from the current approval sheet.
@@ -758,7 +771,7 @@ export const initialAiToolApprovalData: AiToolApprovalData = {
     name: "사내 AI도구 결재 현황",
     fileName: "사내 AI도구 현황조사표_V3.0.xlsx",
     sheetName: "전사 AI도구 현황조사표",
-    collectedAt: "2026-11-12",
+    collectedAt: "2026-11-24",
     period: "2026년 11월 월 고정비 기준 · USD 1 = 1,485원",
     note: "계정 ID, 주사용자/부서, 구독료, 결재수단과 적용 시작월을 반영했습니다. 2026년 11월 12일 사용자 요청에 따라 이병현·조욱상 이사의 Claude는 11월부터 Team Plan Standard로, 김대일 상무·박연석 전무의 ChatGPT는 Pro(20배)로 변경했습니다. Pro(20배)는 기존 원장의 월 $220 예산 기준을 유지합니다. 2026년 10월 21일에는 임성범 부장·조주연 부장·김도율 차장·최지숙 과장의 Codex Standard 할당을, 10월 14일에는 김대영 과장의 Claude Standard 할당을 추가했습니다. 퇴사자 심지섭 대리·송인나 대리의 Claude Standard 좌석과 배현철 사원의 Claude Premium 좌석은 현재 운영 예산에서 제외했으며, 실제 청구 중단 여부는 별도 확인이 필요합니다. Claude Team Plan, ChatGPT Pro(20배)·Business Premium·Standard와 플랫폼개발팀 GH AI Agent 개발용 AI API 서비스 고정비 150만원을 포함합니다.",
   },
@@ -777,6 +790,7 @@ export const initialAiToolApprovalData: AiToolApprovalData = {
   records: normalizedRecords,
   historicalRecords,
   insights: [
+    "11월 24일 박수진 과장의 구독 예산에 Claude Team Plan Premium 1석을 추가했습니다. 월 예산은 $125(185,625원) 증가합니다.",
     "2026년 11월 변경 반영: 이병현 이사·조욱상 이사의 Claude를 Team Plan Standard로, 김대일 상무·박연석 전무의 ChatGPT를 Pro(20배)로 변경했습니다. 기존 원장 단가 기준 월 고정비 합계는 $10·14,850원 감소했으며 이전 월 요금 이력은 유지합니다.",
     `등록된 AI 도구 결재 항목은 ${records.length}개이며 11월 월 고정비 합계는 ${formatKrw(totalMonthlyKrw)}입니다. USD 결재 항목 합계는 ${formatUsd(totalMonthlyUsd)}입니다.`,
     `AI 전용 카드 결재가 ${aiDedicatedCard?.count ?? 0}개 항목, ${formatKrw(aiDedicatedCard?.monthlyKrw ?? 0)}으로 전체 월액의 ${(aiDedicatedCard?.share ?? 0).toFixed(1)}%를 차지합니다.`,
@@ -798,7 +812,7 @@ export const initialAiToolApprovalData: AiToolApprovalData = {
     "변경 반영: 2026년 9월부터 이민재 부장에게 ChatGPT Business Plan Standard를 추가하고 김성진 부장의 Premium, 이한호 대리의 Standard는 유지했습니다.",
     "변경 반영: 이형배 상무의 ChatGPT 좌석을 Business Plan Standard로 표기했습니다.",
     "변경 반영: 김재우 부장·정재요 차장·김영산 과장·전우성 부장에게 ChatGPT Business Plan Premium을 반영했습니다.",
-    "변경 반영: 박정원 차장과 박수진 과장에게 ChatGPT Business Plan Standard를 반영하고, 박수진 과장의 Claude 좌석은 교체 제거했습니다.",
+    "2026년 9월 변경 이력: 박정원 차장과 박수진 과장에게 ChatGPT Business Plan Standard를 반영하고, 박수진 과장의 Claude 좌석은 교체 제거했습니다.",
     "변경 반영: 윤영관 과장의 ChatGPT Business 좌석을 Standard에서 Premium으로 변경했습니다.",
     "변경 반영: 구문영 사원의 ChatGPT Business 좌석을 Standard에서 Premium으로 변경했습니다.",
     "변경 반영: 2026년 9월부터 김민정 차장의 ChatGPT Business 좌석을 Premium으로 변경하고 김성진 부장에게 Premium 좌석을 추가했습니다.",

@@ -310,13 +310,15 @@ export function individualMonthlyRange(month: string) {
   return {startDate, endDate: isMonthToDate ? reportedEnd : monthEnd};
 }
 
-// User-confirmed on 2026-10-15. Keep historical observations when a report has usage.
-const confirmedClaudeNonUsers = new Set(["sjpark@riskzero.kr"]);
+// Treat missing usage as confirmed non-use only for periods ending before the seat assignment.
+const confirmedNonUsageThrough: Readonly<Record<string, string>> = { "sjpark@riskzero.kr": "2026-11-23" };
 export function isConfirmedClaudeNonUsage(
   email: string,
+  endDate: string,
   usage?: (Partial<IndividualUsageMetrics> & {codeLines?: number | null}) | null,
 ) {
-  return confirmedClaudeNonUsers.has(email.toLowerCase()) &&
+  const through = confirmedNonUsageThrough[email.toLowerCase()];
+  return Boolean(through && endDate <= through) &&
     !(usage?.requests || usage?.totalTokens || usage?.codeLines || usage?.netSpendUsd);
 }
 
@@ -327,13 +329,13 @@ export function claudeCodeLinesForMonth(email: string, month: string): number | 
   const lines = usage?.codeLines !== undefined ? usage.codeLines
     : period?.weeklyRollup ? null
     : user && snapshot.source.codeLines.some(source => source.month === month) ? user.monthlyCodeLines[month] ?? 0 : null;
-  return isConfirmedClaudeNonUsage(email, {...usage, codeLines: lines}) ? 0 : lines;
+  return isConfirmedClaudeNonUsage(email, individualMonthlyRange(month).endDate, {...usage, codeLines: lines}) ? 0 : lines;
 }
 
 export function claudeMonthlyCoverage(email: string, month: string) {
   const period = monthlySpend[month];
   const usage = period?.users[email];
-  if (isConfirmedClaudeNonUsage(email, {...usage, codeLines: claudeCodeLinesForMonth(email, month)})) {
+  if (isConfirmedClaudeNonUsage(email, individualMonthlyRange(month).endDate, {...usage, codeLines: claudeCodeLinesForMonth(email, month)})) {
     const range = individualMonthlyRange(month);
     const sourcePeriod = `${range.startDate} ~ ${range.endDate}`;
     return {spendPeriod: sourcePeriod, codePeriod: sourcePeriod, complete: true};

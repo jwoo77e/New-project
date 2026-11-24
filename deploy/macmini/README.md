@@ -4,7 +4,7 @@
 
 - Office URL: **http://192.168.0.15:4176/**.
 - Host: `riskzero@192.168.0.15`; Apple M4 Pro, macOS, native Node.js.
-- Application: `/Users/riskzero/aihub/current` points to `releases/20261124-profile-evidence`. Previous releases, including `releases/20261119-november-week3-v2`, `releases/20261112-executive-plans`, `releases/20261112-november-alignment`, `releases/20261112-november-week2`, `releases/20261109-api-usage-sync-v2`, `releases/20261105-november-week1-cost`, `releases/20261103-october-card-cost` and the initial `releases/20261105-november-week1`, are retained for rollback.
+- Application: `/Users/riskzero/aihub/current` points to `releases/20261124-park-claude-premium`. Previous releases, including `releases/20261124-profile-evidence`, `releases/20261119-november-week3-v2`, `releases/20261112-executive-plans`, `releases/20261112-november-alignment`, `releases/20261112-november-week2`, `releases/20261109-api-usage-sync-v2`, `releases/20261105-november-week1-cost`, `releases/20261103-october-card-cost` and the initial `releases/20261105-november-week1`, are retained for rollback.
 - LaunchDaemon: `/Library/LaunchDaemons/kr.riskzero.aihub.plist`, label `kr.riskzero.aihub`.
 - Listener is bound to `192.168.0.15`. Only actual TCP peers in `192.168.0.0/24` and loopback are allowed. Forwarded headers do not grant access.
 - Config: `/Users/riskzero/aihub/secrets/runtime.env` (0600), linked as `.env.local` inside the release. Do not put it in source control or a public directory.
@@ -15,6 +15,10 @@
 **Railway is controlled by the user.** The user said they would stop it manually in Railway Console after checking the new service. Do not stop, redeploy, remove, or alter Railway as part of Mac mini maintenance. Its health URL returned HTTP 404 on October 28; the cause was not investigated in this API refresh task. Git push alone still does not deploy a new Mac mini release.
 
 The user deferred DNS, then authorized public-IP access on October 24. The user will configure the router personally. See the pending public-IP preparation below. `aihub.riskzero.ai:8443` was discussed but is not configured. Existing Way 2.0, its Caddy settings, DNS and containers remain unchanged. On October 26 the user edited API credentials directly in `runtime.env`; the validated results are below.
+
+## Park Sujin’s November subscription budget (2026-11-24)
+
+The internal ledger adds one Claude Team Plan Premium seat for Park Sujin from November at $125 (185,625 KRW) per month. Together with ChatGPT Business Plan Standard her monthly budget is $150 (222,750 KRW). The dashboard records 26 Standard and 13 Premium Claude seats. Release verification is in `~/aihub/backups/20261124-park-claude-premium/deployment.json` on the Mac mini.
 
 ## Daily individual profile evidence (2026-11-24)
 

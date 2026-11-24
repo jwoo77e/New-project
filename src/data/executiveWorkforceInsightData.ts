@@ -18,7 +18,6 @@ type TeamPlanConversionAccount = {
 };
 
 const nonToolUsers = 1;
-const chatGptOnlyUsers = 1;
 const leaveExcludedEmployees = 2;
 const departedEmployees = 4;
 const tokenReferenceMonth = "2026-07";
@@ -37,8 +36,12 @@ if (!julySpend) {
 const approvalRecords = initialAiToolApprovalData.records;
 // Count each assigned employee once, then include the separately tracked non-user.
 // Shared subscriptions and the representative are outside the workforce denominator.
-const eligibleEmployees = buildApprovalPersonCostSummary(approvalRecords).people
-  .filter((person) => person.name !== "대표님").length + nonToolUsers;
+const workforceSubscribers = buildApprovalPersonCostSummary(approvalRecords).people
+  .filter((person) => person.name !== "대표님");
+const eligibleEmployees = workforceSubscribers.length + nonToolUsers;
+const chatGptOnlyUsers = workforceSubscribers.filter(person =>
+  person.tools.every(tool => tool.startsWith("chatGPT")),
+).length;
 const teamPlanRecords = approvalRecords.filter((record) => record.tool.startsWith("Claude Team Plan"));
 const workforceTeamPlanRecords = teamPlanRecords.filter((record) => record.owner !== "대표님");
 const executiveTeamPlanSeats = teamPlanRecords.length - workforceTeamPlanRecords.length;

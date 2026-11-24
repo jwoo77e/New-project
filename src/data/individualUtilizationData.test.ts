@@ -52,7 +52,7 @@ describe("individualUtilizationData", () => {
     expect(individualMonthlyRange("2026-10")).toEqual({startDate: "2026-10-01", endDate: "2026-10-31"});
     expect(individualMonthlyRange("2026-05")).toEqual({startDate: "2026-05-01", endDate: "2026-05-31"});
     const combined = individualUtilizationData.users.map(user => combinedAiUsage(
-      month.users[user.email]?.totalTokens ?? (isConfirmedClaudeNonUsage(user.email, month.users[user.email]) ? 0 : null),
+      month.users[user.email]?.totalTokens ?? (isConfirmedClaudeNonUsage(user.email, "2026-11-18", month.users[user.email]) ? 0 : null),
       claudeCodeLinesForMonth(user.email, "2026-11"),
       codexUsageForRange(user.email, "2026-11-01", "2026-11-18"),
       claudeMonthlyCoverage(user.email, "2026-11").complete,
@@ -154,7 +154,8 @@ describe("individualUtilizationData", () => {
   it("treats confirmed Claude non-use as zero while preserving historical observations and unknown accounts", () => {
     const email = "sjpark@riskzero.kr";
     expect(individualUtilizationData.monthlySpend["2026-10"]?.users[email]).toBeUndefined();
-    expect(isConfirmedClaudeNonUsage(email, null)).toBe(true);
+    expect(isConfirmedClaudeNonUsage(email, "2026-11-23", null)).toBe(true);
+    expect(isConfirmedClaudeNonUsage(email, "2026-11-24", null)).toBe(false);
     expect(claudeCodeLinesForMonth(email, "2026-10")).toBe(0);
     expect(claudeMonthlyCoverage(email, "2026-10")).toEqual({
       spendPeriod: "2026-10-01 ~ 2026-10-31", codePeriod: "2026-10-01 ~ 2026-10-31", complete: true,
@@ -163,9 +164,9 @@ describe("individualUtilizationData", () => {
       .toEqual({tokens: 7139913, codeLines: 0, partial: false});
     const historical = individualUtilizationData.monthlySpend["2026-08"]!.users[email];
     expect(historical.totalTokens).toBeGreaterThan(0);
-    expect(isConfirmedClaudeNonUsage(email, historical)).toBe(false);
-    expect(isConfirmedClaudeNonUsage(email, {codeLines: 1})).toBe(false);
-    expect(isConfirmedClaudeNonUsage("khoon@riskzero.kr", null)).toBe(false);
+    expect(isConfirmedClaudeNonUsage(email, "2026-08-31", historical)).toBe(false);
+    expect(isConfirmedClaudeNonUsage(email, "2026-10-31", {codeLines: 1})).toBe(false);
+    expect(isConfirmedClaudeNonUsage("khoon@riskzero.kr", "2026-10-31", null)).toBe(false);
     expect(claudeCodeLinesForMonth("khoon@riskzero.kr", "2026-10")).toBeNull();
   });
 

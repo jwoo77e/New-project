@@ -6,12 +6,12 @@ describe("executiveWorkforceInsightData", () => {
     expect(executiveWorkforceInsightData.eligibleEmployees).toBe(40);
     expect(executiveWorkforceInsightData.nonToolUsers).toBe(1);
     expect(executiveWorkforceInsightData.departedEmployees).toBe(4);
-    expect(executiveWorkforceInsightData.teamPlanUsers).toBe(38);
+    expect(executiveWorkforceInsightData.teamPlanUsers).toBe(39);
     expect(executiveWorkforceInsightData.teamPlanStandardUsers).toBe(26);
-    expect(executiveWorkforceInsightData.teamPlanPremiumUsers).toBe(12);
+    expect(executiveWorkforceInsightData.teamPlanPremiumUsers).toBe(13);
     expect(executiveWorkforceInsightData.executiveTeamPlanSeats).toBe(0);
-    expect(executiveWorkforceInsightData.teamPlanCoverageRate).toBeCloseTo((38 / 40) * 100, 5);
-    expect(executiveWorkforceInsightData.chatGptOnlyUsers).toBe(1);
+    expect(executiveWorkforceInsightData.teamPlanCoverageRate).toBeCloseTo((39 / 40) * 100, 5);
+    expect(executiveWorkforceInsightData.chatGptOnlyUsers).toBe(0);
     expect(executiveWorkforceInsightData.personalConversionAccounts).toHaveLength(0);
     expect(executiveWorkforceInsightData.sharedConversionAccounts).toHaveLength(0);
     expect(executiveWorkforceInsightData.conversionSeats).toBe(0);
@@ -34,18 +34,18 @@ describe("executiveWorkforceInsightData", () => {
     expect(executiveWorkforceInsightData.pureAdditionalCostKrw).toBe(0);
     expect(executiveWorkforceInsightData.proposedTeamPlanActionCostKrw).toBe(0);
     expect(executiveWorkforceInsightData.netMonthlyChangeKrw).toBe(0);
-    expect(executiveWorkforceInsightData.projectedMonthlyKrw).toBeCloseTo(7_834_401.15, 2);
+    expect(executiveWorkforceInsightData.projectedMonthlyKrw).toBeCloseTo(8_020_026.15, 2);
   });
 
-  it("measures token coverage against the 38 assigned Team Plan seats", () => {
+  it("measures token coverage against the 39 assigned Team Plan seats", () => {
     expect(executiveWorkforceInsightData.tokenMeasuredUsers).toBe(18);
-    expect(executiveWorkforceInsightData.tokenMeasurementTarget).toBe(38);
-    expect(executiveWorkforceInsightData.tokenPendingUsers).toHaveLength(20);
+    expect(executiveWorkforceInsightData.tokenMeasurementTarget).toBe(39);
+    expect(executiveWorkforceInsightData.tokenPendingUsers).toHaveLength(21);
     expect(executiveWorkforceInsightData.tokenPendingUsers.map((user) => user.name)).toEqual(
       expect.arrayContaining(["김대일 상무", "이형배 상무", "최지숙 과장", "김기환 대리", "김대영 과장"]),
     );
     expect(executiveWorkforceInsightData.tokenPendingUsers.map((user) => user.name)).not.toContain("대표님");
-    expect(executiveWorkforceInsightData.tokenMeasurementCoverageRate).toBeCloseTo((18 / 38) * 100, 5);
+    expect(executiveWorkforceInsightData.tokenMeasurementCoverageRate).toBeCloseTo((18 / 39) * 100, 5);
     expect(executiveWorkforceInsightData.tokenActivityClassifiedUsers).toBe(17);
     expect(executiveWorkforceInsightData.powerUsers).toHaveLength(7);
     expect(executiveWorkforceInsightData.regularUsers).toHaveLength(5);
