@@ -137,6 +137,7 @@ describe("initialAiToolApprovalData", () => {
       "mjkim1122@riskzero.kr",
       "sieghaft@riskzero.kr",
       "mygu@riskzero.kr",
+      "staycurious@riskzero.kr",
       "ykchj1011@riskzero.kr",
     ]);
     expect(standardAccounts).toEqual([
@@ -145,7 +146,6 @@ describe("initialAiToolApprovalData", () => {
       "mjlee0828@riskzero.kr",
       "dhlee@riskzero.kr",
       "huizhen0227@riskzero.kr",
-      "staycurious@riskzero.kr",
       "crow326@riskzero.kr",
       "sjpark@riskzero.kr",
       "sblim0519@riskzero.kr",
@@ -210,18 +210,21 @@ describe("initialAiToolApprovalData", () => {
     }
   });
 
-  it("assigns Kim Hana and Jeon Woosung to Claude Team Premium", () => {
-    for (const account of ["staycurious@riskzero.kr", "woosung.jeon@riskzero.kr"]) {
-      expect(
-        initialAiToolApprovalData.records.find(
-          (record) => record.account === account && record.category === "Claude",
-        ),
-      ).toMatchObject({
-        tool: "Claude Team Plan Premium",
-        monthlyUsd: 125,
-        monthlyKrw: 185_625,
-      });
+  it("switches Kim Hana’s subscription tiers in November and keeps the combined budget", () => {
+    for (const [month, gpt, claude] of [
+      ["2026-09", "Standard", "Premium"], ["2026-10", "Standard", "Premium"],
+      ["2026-11", "Premium", "Standard"], ["2026-12", "Premium", "Standard"],
+    ]) {
+      const seats = approvalMonthlyTotalsForMonth(initialAiToolApprovalData, month).records
+        .filter(record => record.account === "staycurious@riskzero.kr");
+      expect(seats.map(record => [record.tool, record.monthlyUsd, record.monthlyKrw])).toEqual([
+        [`chatGPT Business Plan ${gpt}`, gpt === "Premium" ? 125 : 25, gpt === "Premium" ? 185625 : 37125],
+        [`Claude Team Plan ${claude}`, claude === "Premium" ? 125 : 25, claude === "Premium" ? 185625 : 37125],
+      ]);
     }
+    expect(initialAiToolApprovalData.records.find(record =>
+      record.account === "woosung.jeon@riskzero.kr" && record.category === "Claude",
+    )).toMatchObject({ tool: "Claude Team Plan Premium", monthlyUsd: 125, monthlyKrw: 185625 });
   });
 
   it("moves Kim Yeongsan to Premium in October and preserves the prior price history", () => {
@@ -524,18 +527,18 @@ describe("initialAiToolApprovalData", () => {
         (item) => item.key === "Claude Team Plan Premium",
       ),
     ).toMatchObject({
-      count: 13,
-      monthlyUsd: 1_625,
-      monthlyKrw: 2_413_125,
+      count: 12,
+      monthlyUsd: 1_500,
+      monthlyKrw: 2_227_500,
     });
     expect(
       initialAiToolApprovalData.toolSummary.find(
         (item) => item.key === "Claude Team Plan Standard",
       ),
     ).toMatchObject({
-      count: 26,
-      monthlyUsd: 650,
-      monthlyKrw: 965_250,
+      count: 27,
+      monthlyUsd: 675,
+      monthlyKrw: 1_002_375,
     });
     expect(initialAiToolApprovalData.toolSummary.find((item) => item.key === "Claude Pro Max 5")).toBeUndefined();
     expect(initialAiToolApprovalData.toolSummary.find((item) => item.key === "Claude Pro Max 20")).toBeUndefined();
@@ -552,15 +555,15 @@ describe("initialAiToolApprovalData", () => {
       initialAiToolApprovalData.categorySummary.find((item) => item.key === "Claude"),
     ).toMatchObject({
       count: 39,
-      monthlyUsd: 2_275,
-      monthlyKrw: 3_378_375,
+      monthlyUsd: 2_175,
+      monthlyKrw: 3_229_875,
     });
     expect(
       initialAiToolApprovalData.categorySummary.find((item) => item.key === "ChatGPT"),
     ).toMatchObject({
       count: 22,
-      monthlyUsd: 1_740,
-      monthlyKrw: 2_583_900,
+      monthlyUsd: 1_840,
+      monthlyKrw: 2_732_400,
     });
     expect(initialAiToolApprovalData.totalAccounts).toBe(69);
     expect(initialAiToolApprovalData.aiDedicatedCardAccounts).toBe(69);
@@ -587,9 +590,9 @@ describe("initialAiToolApprovalData", () => {
     expect(chatGptProducts.reduce((sum, item) => sum + item.monthlyUsd, 0)).toBe(chatGptCategory?.monthlyUsd);
     expect(chatGptProducts.reduce((sum, item) => sum + item.monthlyKrw, 0)).toBe(chatGptCategory?.monthlyKrw);
     expect(chatGptProducts.find((item) => item.key === "chatGPT Business Plan Premium")).toMatchObject({
-      count: 8,
-      monthlyUsd: 1_000,
-      monthlyKrw: 1_485_000,
+      count: 9,
+      monthlyUsd: 1_125,
+      monthlyKrw: 1_670_625,
     });
     expect(chatGptProducts.find((item) => item.key === "chatGPT Pro(20배)")).toMatchObject({
       count: 2,
@@ -597,9 +600,9 @@ describe("initialAiToolApprovalData", () => {
       monthlyKrw: 653_400,
     });
     expect(chatGptProducts.find((item) => item.key === "chatGPT Business Plan Standard")).toMatchObject({
-      count: 12,
-      monthlyUsd: 300,
-      monthlyKrw: 445_500,
+      count: 11,
+      monthlyUsd: 275,
+      monthlyKrw: 408_375,
     });
   });
 

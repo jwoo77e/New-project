@@ -7,8 +7,8 @@ describe("executiveWorkforceInsightData", () => {
     expect(executiveWorkforceInsightData.nonToolUsers).toBe(1);
     expect(executiveWorkforceInsightData.departedEmployees).toBe(4);
     expect(executiveWorkforceInsightData.teamPlanUsers).toBe(39);
-    expect(executiveWorkforceInsightData.teamPlanStandardUsers).toBe(26);
-    expect(executiveWorkforceInsightData.teamPlanPremiumUsers).toBe(13);
+    expect(executiveWorkforceInsightData.teamPlanStandardUsers).toBe(27);
+    expect(executiveWorkforceInsightData.teamPlanPremiumUsers).toBe(12);
     expect(executiveWorkforceInsightData.executiveTeamPlanSeats).toBe(0);
     expect(executiveWorkforceInsightData.teamPlanCoverageRate).toBeCloseTo((39 / 40) * 100, 5);
     expect(executiveWorkforceInsightData.chatGptOnlyUsers).toBe(0);
