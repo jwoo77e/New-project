@@ -6,6 +6,22 @@ import {calculateCodeOutputDensity} from "../lib/codeOutputDensity";
 import {gitlabCommittedCodeRatio, gitlabUserMetricsForRange} from "./gitlabActivityData";
 
 describe("Codex usage", () => {
+  it("uses the closed November export once while retaining earlier month-to-date observations", () => {
+    const closed = snapshot.monthlyPeriods.find(period => period.startDate === "2026-11-01" && period.endDate === "2026-11-30")!;
+    expect(Object.keys(closed.users)).toHaveLength(16);
+    const results = Object.entries(closed.users).map(([email, expected]) => {
+      const actual = codexUsageForRange(email, closed.startDate, closed.endDate);
+      expect(actual).toMatchObject({...expected, collected: true, complete: true, overlapping: false, periodAligned: true});
+      return actual;
+    });
+    expect(results.reduce((sum, usage) => sum + usage.tokens, 0)).toBe(14124232292);
+    expect(results.reduce((sum, usage) => sum + usage.codeLines, 0)).toBe(147973);
+    expect(results.reduce((sum, usage) => sum + (usage.estimatedCostUsd ?? 0), 0)).toBeCloseTo(118.62, 2);
+    const earlier = individualUtilizationData.users.map(user => codexUsageForRange(user.email, "2026-11-01", "2026-11-18"));
+    expect(earlier.every(usage => usage.complete && !usage.overlapping)).toBe(true);
+    expect(earlier.reduce((sum, usage) => sum + usage.tokens, 0)).toBe(8058776592);
+    expect(earlier.reduce((sum, usage) => sum + usage.codeLines, 0)).toBe(112762);
+  });
   it("adds the week-three export to the earlier November observation without overlapping weekly exports", () => {
     const period = snapshot.periods.find(item => item.startDate === "2026-11-12")!;
     expect(period.endDate).toBe("2026-11-18");

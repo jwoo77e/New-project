@@ -34,31 +34,32 @@ describe("individualUtilizationData", () => {
     expect(combinedAiUsage(183959743, null,
       codexUsageForRange("sblim0519@riskzero.kr", week.startDate, week.endDate)).partial).toBe(true);
   });
-  it("extends November month-to-date sources through the 18th without double-counting earlier observations", () => {
+  it("uses the closed November exports once and fills the marketing monthly accepted lines", () => {
     const month = individualUtilizationData.monthlySpend["2026-11"]!;
     expect(month.weeklyRollup).toBeUndefined();
-    expect(month.period).toBe("2026-11-01 ~ 2026-11-18");
-    expect(individualMonthlyRange("2026-11")).toEqual({startDate: "2026-11-01", endDate: "2026-11-18"});
-    expect(claudeCodeLinesForMonth("bigone@riskzero.kr", "2026-11")).toBe(25338);
-    expect(claudeCodeLinesForMonth("jaewoo.kim@riskzero.kr", "2026-11")).toBe(19666);
-    expect(claudeCodeLinesForMonth("sblim0519@riskzero.kr", "2026-11")).toBeNull();
+    expect(month.period).toBe("2026-11-01 ~ 2026-11-30");
+    expect(month.coverage).toBe("complete");
+    expect(individualMonthlyRange("2026-11")).toEqual({startDate: "2026-11-01", endDate: "2026-11-30"});
+    expect(claudeCodeLinesForMonth("bigone@riskzero.kr", "2026-11")).toBe(39045);
+    expect(claudeCodeLinesForMonth("jaewoo.kim@riskzero.kr", "2026-11")).toBe(33904);
+    expect(claudeCodeLinesForMonth("sblim0519@riskzero.kr", "2026-11")).toBe(324);
     expect(claudeCodeLinesForMonth("jyjo@riskzero.kr", "2026-11")).toBe(0);
     expect(claudeMonthlyCoverage("bigone@riskzero.kr", "2026-11")).toEqual({
-      spendPeriod: "2026-11-01 ~ 2026-11-18", codePeriod: "2026-11-01 ~ 2026-11-18", complete: true,
+      spendPeriod: "2026-11-01 ~ 2026-11-30", codePeriod: "2026-11-01 ~ 2026-11-30", complete: true,
     });
     const codex = codexUsageForRange("jaewoo.kim@riskzero.kr", "2026-11-01", "2026-11-11");
     expect(codex).toMatchObject({collected: true, complete: true, periodAligned: true, overlapping: false});
-    expect(gitlabSummaryForRange("2026-11-01", "2026-11-11")).toMatchObject({commitCount: 650, mergeCommitCount: 149});
+    expect(gitlabSummaryForRange("2026-11-01", "2026-11-11")).toMatchObject({commitCount: 712, mergeCommitCount: 151});
     expect(individualMonthlyRange("2026-10")).toEqual({startDate: "2026-10-01", endDate: "2026-10-31"});
     expect(individualMonthlyRange("2026-05")).toEqual({startDate: "2026-05-01", endDate: "2026-05-31"});
     const combined = individualUtilizationData.users.map(user => combinedAiUsage(
-      month.users[user.email]?.totalTokens ?? (isConfirmedClaudeNonUsage(user.email, "2026-11-18", month.users[user.email]) ? 0 : null),
+      month.users[user.email]?.totalTokens ?? (isConfirmedClaudeNonUsage(user.email, "2026-11-30", month.users[user.email]) ? 0 : null),
       claudeCodeLinesForMonth(user.email, "2026-11"),
-      codexUsageForRange(user.email, "2026-11-01", "2026-11-18"),
+      codexUsageForRange(user.email, "2026-11-01", "2026-11-30"),
       claudeMonthlyCoverage(user.email, "2026-11").complete,
     ));
-    expect(sumBy(combined, usage => usage.tokens ?? 0)).toBe(58475984330);
-    expect(sumBy(combined, usage => usage.codeLines ?? 0)).toBe(564225);
+    expect(sumBy(combined, usage => usage.tokens ?? 0)).toBe(94819855460);
+    expect(sumBy(combined, usage => usage.codeLines ?? 0)).toBe(878193);
     expect(individualUtilizationData.weeklyUsage["2026-11-W2"].totals.codeLines).toBe(119097);
   });
   it("reconciles November week two using cumulative accepted-line differences and aligned GitLab activity", () => {
@@ -80,12 +81,12 @@ describe("individualUtilizationData", () => {
     ));
     expect(sumBy(combined, usage => usage.tokens ?? 0)).toBe(21669730365);
     expect(sumBy(combined, usage => usage.codeLines ?? 0)).toBe(154686);
-    expect(gitlabSummaryForRange(week.startDate, week.endDate)).toMatchObject({commitCount: 444, mergeCommitCount: 106});
+    expect(gitlabSummaryForRange(week.startDate, week.endDate)).toMatchObject({commitCount: 468, mergeCommitCount: 108});
     const november = individualUtilizationData.monthlySpend["2026-11"]!;
-    expect(november.coverage).toBe("partial");
+    expect(november.coverage).toBe("complete");
     expect(november.weeklyRollup).toBeUndefined();
-    expect(november.users["bigone@riskzero.kr"].sourcePeriod).toBe("2026-11-01 ~ 2026-11-18");
-    expect(november.users["bigone@riskzero.kr"].codeLines).toBe(25338);
+    expect(november.users["bigone@riskzero.kr"].sourcePeriod).toBe("2026-11-01 ~ 2026-11-30");
+    expect(november.users["bigone@riskzero.kr"].codeLines).toBe(39045);
   });
   it("uses the cross-month first November week and exposes new individual marketing observations", () => {
     const week = individualUtilizationData.weeklyUsage["2026-11-W1"];
@@ -231,8 +232,8 @@ describe("individualUtilizationData", () => {
     expect(data.totals.totalTokens).toBe(37099774050);
     expect(data.totals.netSpendUsd).toBeCloseTo(414.44, 2);
     expect(data.source.codeLines).toHaveLength(7);
-    expect(sumBy(data.source.codeLines, (item) => item.totalLines)).toBe(2457213 + 451463);
-    expect(sumBy(data.users, (user) => user.totalCodeLines)).toBe(2189411 + 451463);
+    expect(sumBy(data.source.codeLines, (item) => item.totalLines)).toBe(2457213 + 730220);
+    expect(sumBy(data.users, (user) => user.totalCodeLines)).toBe(2189411 + 730220 - 324);
   });
 
   it("keeps activity metrics behind an explicit HR evidence gate", () => {

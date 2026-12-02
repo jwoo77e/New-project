@@ -4917,12 +4917,7 @@ function AdoptionView({
           if (active || row.codex.present) {
             summary.activeUsers += 1;
           }
-          summary.codeLines += isWeekly && !weeklyCodeCollected
-            ? 0
-            : isWeekly
-              ? row.weeklyUsage?.codeLines ?? 0
-              : evaluation?.codeLines ?? 0;
-          summary.codeLines += codexUsageForRange(row.user.email, periodStartDate, periodEndDate).codeLines;
+          summary.codeLines += row.combined.codeLines ?? 0;
           return summary;
         },
         {

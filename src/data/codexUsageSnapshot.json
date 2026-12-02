@@ -897,6 +897,95 @@
         }
       },
       "costCurrency": "USD"
+    },
+    {
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-30",
+      "fileName": "leaderboard-users_workspace-riskzero_2026-11-01-to-2026-11-30.csv",
+      "costCurrency": "USD",
+      "users": {
+        "crow326@riskzero.kr": {
+          "tokens": 108660188,
+          "codeLines": 114,
+          "estimatedCostUsd": 5.32
+        },
+        "dhlee@riskzero.kr": {
+          "tokens": 50053890,
+          "codeLines": 914,
+          "estimatedCostUsd": 0.0
+        },
+        "doyul@riskzero.kr": {
+          "tokens": 926374,
+          "codeLines": 0,
+          "estimatedCostUsd": 0.0
+        },
+        "hb777lee@riskzero.kr": {
+          "tokens": 16910585,
+          "codeLines": 512,
+          "estimatedCostUsd": 0.0
+        },
+        "hhlee0227@riskzero.kr": {
+          "tokens": 178033353,
+          "codeLines": 12,
+          "estimatedCostUsd": 31.5
+        },
+        "jaewoo.kim@riskzero.kr": {
+          "tokens": 2540021350,
+          "codeLines": 34154,
+          "estimatedCostUsd": 0.0
+        },
+        "jsc@riskzero.kr": {
+          "tokens": 104477852,
+          "codeLines": 356,
+          "estimatedCostUsd": 0.0
+        },
+        "kys0392@riskzero.kr": {
+          "tokens": 3918234868,
+          "codeLines": 30932,
+          "estimatedCostUsd": 0.0
+        },
+        "mjkim1122@riskzero.kr": {
+          "tokens": 289823479,
+          "codeLines": 6824,
+          "estimatedCostUsd": 1.29
+        },
+        "mygu@riskzero.kr": {
+          "tokens": 42039267,
+          "codeLines": 1687,
+          "estimatedCostUsd": 0.0
+        },
+        "sblim0519@riskzero.kr": {
+          "tokens": 47513796,
+          "codeLines": 1300,
+          "estimatedCostUsd": 0.0
+        },
+        "sjpark@riskzero.kr": {
+          "tokens": 139261629,
+          "codeLines": 259,
+          "estimatedCostUsd": 0.0
+        },
+        "staycurious@riskzero.kr": {
+          "tokens": 1489036386,
+          "codeLines": 17156,
+          "estimatedCostUsd": 43.62
+        },
+        "wody@riskzero.kr": {
+          "tokens": 3422016989,
+          "codeLines": 49027,
+          "estimatedCostUsd": 0.0
+        },
+        "woosung.jeon@riskzero.kr": {
+          "tokens": 252604968,
+          "codeLines": 0,
+          "estimatedCostUsd": 0.0
+        },
+        "ykchj1011@riskzero.kr": {
+          "tokens": 1524617318,
+          "codeLines": 4726,
+          "estimatedCostUsd": 36.89
+        }
+      },
+      "sourceSha256": "566b6040b39622e1c61d2bdc810e03888d9036300ef718630ab8a08330212bbb"
     }
   ],
   "derivedPeriods": [

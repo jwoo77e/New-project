@@ -13,46 +13,66 @@ import { codexUsageForRange, combinedAiUsage } from "./codexUsageData";
 import { individualUtilizationData } from "./individualUtilizationData";
 
 describe("gitlabActivityData", () => {
+  it("reconciles the complete November month and retains unlinked account activity separately", () => {
+    const start = "2026-11-01", end = "2026-11-30";
+    expect(gitlabRangeCoverage(start, end)).toMatchObject({available: true, complete: true});
+    expect(gitlabSummaryForRange(start, end)).toMatchObject({
+      commitCount: 2058, mergeCommitCount: 443, additions: 1375639, deletions: 258791,
+      changedLines: 1634430, activeAuthors: 17,
+    });
+    const rows = gitlabActivityData.users.flatMap(user => gitlabCommitsForRange(user.email, start, end));
+    expect(rows).toHaveLength(2501);
+    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(2501);
+    expect(rows.every(row => {
+      const day = new Date(Date.parse(row.authoredAt) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      return row.day === day && day >= start && day <= end;
+    })).toBe(true);
+    expect(rows.filter(row => !row.isMerge).every(row => ["complete", "partial"].includes(row.diff.status))).toBe(true);
+    const individualCommits = individualUtilizationData.users.reduce((sum, user) =>
+      sum + gitlabUserMetricsForRange(user.email, start, end).commitCount, 0);
+    expect(individualCommits).toBe(2055);
+    expect(gitlabUserMetricsForRange("consultant0392@gmail.com", start, end)).toMatchObject({commitCount: 3, mergeCommitCount: 0});
+  });
   it("reconciles week three with unique commits and Korean authored dates", () => {
     const startDate = "2026-11-12";
     const endDate = "2026-11-18";
     expect(gitlabRangeCoverage(startDate, endDate)).toMatchObject({available: true, complete: true});
     expect(gitlabSummaryForRange(startDate, endDate)).toMatchObject({
-      commitCount: 485, mergeCommitCount: 81, additions: 332647, deletions: 28926,
-      changedLines: 361573, activeAuthors: 14,
+      commitCount: 515, mergeCommitCount: 82, additions: 363008, deletions: 30929,
+      changedLines: 393937, activeAuthors: 15,
     });
     const rows = gitlabActivityData.users.flatMap(user => gitlabCommitsForRange(user.email, startDate, endDate));
-    expect(rows).toHaveLength(566);
-    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(566);
+    expect(rows).toHaveLength(597);
+    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(597);
     expect(rows.every(row => {
       const authoredDay = new Date(Date.parse(row.authoredAt) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
       return row.day === authoredDay && authoredDay >= startDate && authoredDay <= endDate;
     })).toBe(true);
     const nonMerge = rows.filter(row => !row.isMerge);
-    expect(nonMerge.reduce((sum, row) => sum + row.additions, 0)).toBe(332647);
-    expect(nonMerge.reduce((sum, row) => sum + row.deletions, 0)).toBe(28926);
+    expect(nonMerge.reduce((sum, row) => sum + row.additions, 0)).toBe(363008);
+    expect(nonMerge.reduce((sum, row) => sum + row.deletions, 0)).toBe(30929);
     expect(nonMerge.every(row => ["complete", "partial"].includes(row.diff.status))).toBe(true);
-    expect(gitlabSummaryForRange("2026-11-01", endDate)).toMatchObject({commitCount: 1135, mergeCommitCount: 230});
+    expect(gitlabSummaryForRange("2026-11-01", endDate)).toMatchObject({commitCount: 1227, mergeCommitCount: 233});
   });
   it("reconciles November week two with the collected Korean authored dates and individual commit stats", () => {
     const startDate = "2026-11-05";
     const endDate = "2026-11-11";
     expect(gitlabRangeCoverage(startDate, endDate)).toMatchObject({available: true, complete: true});
     expect(gitlabSummaryForRange(startDate, endDate)).toMatchObject({
-      commitCount: 444, mergeCommitCount: 106, additions: 279274, deletions: 90302,
-      changedLines: 369576, activeAuthors: 15,
+      commitCount: 468, mergeCommitCount: 108, additions: 289263, deletions: 94142,
+      changedLines: 383405, activeAuthors: 16,
     });
     const rows = gitlabActivityData.users.flatMap(user => gitlabCommitsForRange(user.email, startDate, endDate));
-    expect(rows).toHaveLength(550);
-    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(550);
+    expect(rows).toHaveLength(576);
+    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(576);
     expect(rows.every(row => {
       const authoredDay = new Date(Date.parse(row.authoredAt) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
       return row.day === authoredDay && authoredDay >= startDate && authoredDay <= endDate;
     })).toBe(true);
     const nonMerge = rows.filter(row => !row.isMerge);
-    expect(nonMerge).toHaveLength(444);
-    expect(nonMerge.reduce((sum, row) => sum + row.additions, 0)).toBe(279274);
-    expect(nonMerge.reduce((sum, row) => sum + row.deletions, 0)).toBe(90302);
+    expect(nonMerge).toHaveLength(468);
+    expect(nonMerge.reduce((sum, row) => sum + row.additions, 0)).toBe(289263);
+    expect(nonMerge.reduce((sum, row) => sum + row.deletions, 0)).toBe(94142);
     expect(nonMerge.every(row => ["complete", "partial"].includes(row.diff.status))).toBe(true);
     expect(gitlabUserMetricsForRange("wody@riskzero.kr", startDate, endDate))
       .toMatchObject({commitCount: 104, mergeCommitCount: 19, additions: 39673, deletions: 2405});
@@ -62,12 +82,12 @@ describe("gitlabActivityData", () => {
   it("reconciles November week one for the same seven Korean authored dates as the AI sources", () => {
     expect(gitlabRangeCoverage("2026-10-29", "2026-11-04")).toMatchObject({available: true, complete: true});
     expect(gitlabSummaryForRange("2026-10-29", "2026-11-04")).toMatchObject({
-      commitCount: 351, mergeCommitCount: 83, additions: 148597, deletions: 80154,
-      changedLines: 228751, activeAuthors: 15,
+      commitCount: 389, mergeCommitCount: 83, additions: 402843, deletions: 81912,
+      changedLines: 484755, activeAuthors: 16,
     });
     const rows = gitlabActivityData.users.flatMap(user => gitlabCommitsForRange(user.email, "2026-10-29", "2026-11-04"));
-    expect(rows).toHaveLength(434);
-    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(434);
+    expect(rows).toHaveLength(472);
+    expect(new Set(rows.map(row => `${row.projectId}:${row.sha}`)).size).toBe(472);
     expect(rows.filter(row => !row.isMerge).every(row => ["complete", "partial"].includes(row.diff.status))).toBe(true);
     const week = individualUtilizationData.weeklyUsage["2026-11-W1"];
     const email = "wody@riskzero.kr";
@@ -75,8 +95,8 @@ describe("gitlabActivityData", () => {
       codexUsageForRange(email, week.startDate, week.endDate));
     expect(combined).toEqual({tokens: 4749410955, codeLines: 123833, partial: false});
     const metrics = gitlabUserMetricsForRange(email, week.startDate, week.endDate);
-    expect(metrics).toMatchObject({commitCount: 60, mergeCommitCount: 10, additions: 54474, deletions: 4598});
-    expect(gitlabCommittedCodeRatio(combined.codeLines, metrics.additions)).toBeCloseTo(54474 / 123833 * 100);
+    expect(metrics).toMatchObject({commitCount: 74, mergeCommitCount: 10, additions: 63758, deletions: 5549});
+    expect(gitlabCommittedCodeRatio(combined.codeLines, metrics.additions)).toBeCloseTo(63758 / 123833 * 100);
   });
   it("reconciles the full October refresh by Korean authored date and unique project plus SHA", () => {
     const rows = gitlabActivityData.users.flatMap(user => gitlabCommitsForRange(user.email, "2026-10-01", "2026-10-31"));
@@ -126,9 +146,9 @@ describe("gitlabActivityData", () => {
   });
   it("includes September 17-27 activity from the error-free GitLab refresh", () => {
     expect(gitlabActivityData.source).toMatchObject({
-      period: "2026-05-01 ~ 2026-11-18",
-      refreshedPeriod: "2026-11-12 ~ 2026-11-18",
-      projectCount: 108,
+      period: "2026-05-01 ~ 2026-11-30",
+      refreshedPeriod: "2026-11-01 ~ 2026-11-30",
+      projectCount: 111,
       projectErrors: [],
     });
     expect(gitlabSummaryForRange("2026-09-17", "2026-09-27")).toMatchObject({
@@ -184,7 +204,7 @@ describe("gitlabActivityData", () => {
 
   it("publishes the complete August month and August 27 to September 2 range", () => {
     expect(gitlabActivityData.source).toMatchObject({
-      period: "2026-05-01 ~ 2026-11-18",
+      period: "2026-05-01 ~ 2026-11-30",
       projectErrors: [],
     });
     expect(gitlabSummaryForRange("2026-08-01", "2026-08-31")).toMatchObject({

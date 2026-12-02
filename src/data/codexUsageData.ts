@@ -47,7 +47,10 @@ export function codexUsageForRange(email: string, startDate: string, endDate: st
     };
   }
   // A complete monthly export replaces its weekly components; never add both.
-  const months = monthlyPeriods.filter((p) => p.startDate >= startDate && p.endDate <= endDate);
+  const eligibleMonths = monthlyPeriods.filter((p) => p.startDate >= startDate && p.endDate <= endDate);
+  const months = eligibleMonths.filter((p) => !eligibleMonths.some((other) =>
+    other !== p && other.startDate <= p.startDate && other.endDate >= p.endDate,
+  ));
   const contained = [
     ...months,
     ...periods.filter((p) => p.startDate >= startDate && p.endDate <= endDate &&
