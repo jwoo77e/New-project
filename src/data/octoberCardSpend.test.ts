@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dashboardThroughSeptember, initialDashboardData } from "./aiCostData";
+import { dashboardThroughSeptember, dashboardThroughOctober as initialDashboardData } from "./aiCostData";
 import { appendOctoberCardSpend } from "./octoberCardSpend";
 import report from "./octoberCardSpendSnapshot.json";
 

@@ -1,5 +1,6 @@
 import { appendSeptemberCardSpend } from "./septemberCardSpend";
 import { appendOctoberCardSpend } from "./octoberCardSpend";
+import { appendNovemberCardSpend } from "./novemberCardSpend";
 
 export type MonthlyActual = {
   month: string;
@@ -325,4 +326,5 @@ const dashboardThroughAugust: DashboardData = {
 };
 
 export const dashboardThroughSeptember = appendSeptemberCardSpend(dashboardThroughAugust);
-export const initialDashboardData = appendOctoberCardSpend(dashboardThroughSeptember);
+export const dashboardThroughOctober = appendOctoberCardSpend(dashboardThroughSeptember);
+export const initialDashboardData = appendNovemberCardSpend(dashboardThroughOctober);
