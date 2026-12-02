@@ -4,7 +4,7 @@
 
 - Office URL: **http://192.168.0.15:4176/**.
 - Host: `riskzero@192.168.0.15`; Apple M4 Pro, macOS, native Node.js.
-- Application: `/Users/riskzero/aihub/current` points to `releases/20261202-november-card-cost`. Previous releases, including `releases/20261202-november-month`, `releases/20261125-hana-plan-change`, `releases/20261124-park-claude-premium`, `releases/20261124-profile-evidence`, `releases/20261119-november-week3-v2`, `releases/20261112-executive-plans`, `releases/20261112-november-alignment`, `releases/20261112-november-week2`, `releases/20261109-api-usage-sync-v2`, `releases/20261105-november-week1-cost`, `releases/20261103-october-card-cost` and the initial `releases/20261105-november-week1`, are retained for rollback.
+- Application: `/Users/riskzero/aihub/current` points to `releases/20261202-november-pending-cost`. Previous releases, including `releases/20261202-november-card-cost`, `releases/20261202-november-month`, `releases/20261125-hana-plan-change`, `releases/20261124-park-claude-premium`, `releases/20261124-profile-evidence`, `releases/20261119-november-week3-v2`, `releases/20261112-executive-plans`, `releases/20261112-november-alignment`, `releases/20261112-november-week2`, `releases/20261109-api-usage-sync-v2`, `releases/20261105-november-week1-cost`, `releases/20261103-october-card-cost` and the initial `releases/20261105-november-week1`, are retained for rollback.
 - LaunchDaemon: `/Library/LaunchDaemons/kr.riskzero.aihub.plist`, label `kr.riskzero.aihub`.
 - Listener is bound to `192.168.0.15`. Only actual TCP peers in `192.168.0.0/24` and loopback are allowed. Forwarded headers do not grant access.
 - Config: `/Users/riskzero/aihub/secrets/runtime.env` (0600), linked as `.env.local` inside the release. Do not put it in source control or a public directory.
@@ -15,6 +15,13 @@
 **Railway is controlled by the user.** The user said they would stop it manually in Railway Console after checking the new service. Do not stop, redeploy, remove, or alter Railway as part of Mac mini maintenance. Its health URL returned HTTP 404 on October 28; the cause was not investigated in this API refresh task. Git push alone still does not deploy a new Mac mini release.
 
 The user deferred DNS, then authorized public-IP access on October 24. The user will configure the router personally. See the pending public-IP preparation below. `aihub.riskzero.ai:8443` was discussed but is not configured. Existing Way 2.0, its Caddy settings, DNS and containers remain unchanged. On October 26 the user edited API credentials directly in `runtime.env`; the validated results are below.
+
+## November pending approvals included (2026-12-02)
+
+- At the user's request, November reporting now includes the four pending approvals: **7,377,048 KRW / 40 purchased transactions + 627,164 KRW / 4 pending approvals = 8,004,212 KRW / 44 records**. Purchased transactions use the purchase amount; pending transactions use only the approval amount. Later settlement replaces that fallback rather than adding both amounts. The original workbook and raw card snapshot retain their unmodified purchase status and amounts.
+- November carries explicit pending amount/count metadata. The monthly header, cumulative labels and November table row show **미매입 포함**, distinguishing this reporting total from settled-only cost. January–November cumulative reporting is **77,821,121 KRW / 556 records**. All monthly, category and department rollups reconcile. November Claude/Anthropic is 4,927,196 KRW; unclassified costs include AWS 127,893 and pending HIGGSFIELD 114,423 KRW. GH remains 723,961 KRW across 21 records, included once.
+- January–October actuals, the original card source, existing forecast adjustments and the December–February forecast boundary are unchanged. Regression tests cover approval fallback, replacement by a settled amount, canceled rows and zero settled amounts. All **306 tests across 42 files**, TypeScript and Vite passed; direct workbook reconciliation and production table/label verification passed without browser errors or warnings.
+- Frontend release: `20261202-november-pending-cost`, with four served file hashes verified and 12 runtime snapshots, ten backend modules and private settings preserved. Previous release retained for rollback. Provenance: `current/november-pending-cost-deployment.json`; local validation: `output/november-pending-cost-20261202/`. The section below records the initial purchased-only import before this requested basis change.
 
 ## November card-cost actuals (2026-12-02)
 

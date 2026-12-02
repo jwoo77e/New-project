@@ -629,6 +629,7 @@ function App() {
 
   const forecast = useMemo(() => buildForecast(forecastBasisActuals), [forecastBasisActuals]);
   const lastActual = monthlyActuals[monthlyActuals.length - 1];
+  const hasPendingActuals = monthlyActuals.some(item => (item.pendingTransactions ?? 0) > 0);
   const previousActual = monthlyActuals[monthlyActuals.length - 2];
   const lastMoM =
     previousActual && previousActual.amount > 0
@@ -799,6 +800,7 @@ function App() {
       transactions: item.transactions,
       apiSourceLabel: null,
       status: "실적",
+      pendingTransactions: item.pendingTransactions ?? 0,
     })),
     ...forecast.map((item) => {
       const monthApprovalTotals = approvalMonthlyTotalsForMonth(aiToolApprovalData, item.month);
@@ -1088,12 +1090,14 @@ function App() {
     viewHeader = {
       eyebrow: "Cost & Forecast",
       title: "월별 비용과 예측",
-      description: "확정 실적, 월별 적용 고정비, 실측 API를 분리해 월별 비용 흐름과 다음 분기 최소 지출을 보여줍니다.",
-      freshness: `${actualRange} 확정 · ${forecastRange} 예측`,
+      description: hasPendingActuals
+        ? "매입금액과 미매입 승인금액을 포함한 비용 집계를 월별 적용 고정비, 실측 API 예측과 비교합니다."
+        : "확정 실적, 월별 적용 고정비, 실측 API를 분리해 월별 비용 흐름과 다음 분기 최소 지출을 보여줍니다.",
+      freshness: `${actualRange} ${hasPendingActuals ? "집계(미매입 포함)" : "확정"} · ${forecastRange} 예측`,
       metrics: [
         {
           icon: <CircleDollarSign size={19} />,
-          label: `${lastActual.label} 확정 비용`,
+          label: `${lastActual.label} ${(lastActual.pendingTransactions ?? 0) > 0 ? "집계 비용(미매입 포함)" : "확정 비용"}`,
           value: formatManWon(lastActual.amount),
           detail: `전월 대비 ${formatRate(lastMoM, true)}`,
           tone: "coral",
@@ -2534,11 +2538,13 @@ function MonthlyView({
     fixedPlan: number;
     transactions: number | null;
     status: string;
+    pendingTransactions?: number;
   }>;
   sourceMeta: SourceMeta;
 }) {
   const actualRange = monthRangeLabel(monthlyActuals);
   const forecastRange = monthRangeLabel(forecast);
+  const hasPendingActuals = monthlyActuals.some(item => (item.pendingTransactions ?? 0) > 0);
   const adjustmentTotal = forecastAdjustments.reduce((sum, item) => sum + item.amount, 0);
   const apiForecastProviderSummary = formatApiForecastProviderSummary(apiForecast);
   const actualFixedPlanTotal = monthlySeries
@@ -2704,7 +2710,7 @@ function MonthlyView({
             value={actualFixedPlanTotal}
           />
           <GaugeRow
-            label="실제 누적 비용"
+            label={hasPendingActuals ? "집계 누적 비용(미매입 포함)" : "실제 누적 비용"}
             max={sourceMeta.totalActual}
             tone="teal"
             value={sourceMeta.totalActual}
@@ -2714,7 +2720,7 @@ function MonthlyView({
             <strong>{formatManWon(overFixedPlan)}</strong>
           </div>
           <div className="rule-row">
-            <span>실제/기준 배율</span>
+            <span>{hasPendingActuals ? "집계/기준 배율" : "실제/기준 배율"}</span>
             <strong>{actualFixedPlanRatio.toFixed(2)}x</strong>
           </div>
         </div>
@@ -2733,7 +2739,7 @@ function MonthlyView({
               <tr>
                 <th>월</th>
                 <th>구분</th>
-                <th>실제 비용</th>
+                <th>{hasPendingActuals ? "집계 비용" : "실제 비용"}</th>
                 <th>예측 고정비</th>
                 <th>건수</th>
                 <th>월별 적용 고정비</th>
@@ -2746,7 +2752,7 @@ function MonthlyView({
                   <tr key={row.label}>
                     <td>{row.label}</td>
                     <td>
-                      <span className={`run-status ${row.status}`}>{row.status}</span>
+                      <span className={`run-status ${row.status}`}>{(row.pendingTransactions ?? 0) > 0 ? "실적 · 미매입 포함" : row.status}</span>
                     </td>
                     <td>{formatWon(value)}</td>
                     <td>{row.operatingPlanForecast === null ? "-" : formatWon(row.operatingPlanForecast)}</td>

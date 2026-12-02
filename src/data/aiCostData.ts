@@ -7,6 +7,8 @@ export type MonthlyActual = {
   label: string;
   amount: number;
   transactions: number;
+  pendingAmount?: number;
+  pendingTransactions?: number;
 };
 
 export type ForecastAdjustment = {
