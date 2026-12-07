@@ -3,9 +3,9 @@
   "source": {
     "name": "Claude Drive 날짜별 저장 파일 증감",
     "status": "정상",
-    "collectedAt": "2026-12-06-21:04 KST",
-    "generatedAt": "2026-12-06T12:04:58.389Z",
-    "period": "2026-06-23 ~ 2026-12-06",
+    "collectedAt": "2026-12-07-21:00 KST",
+    "generatedAt": "2026-12-07T12:00:01.880Z",
+    "period": "2026-06-23 ~ 2026-12-07",
     "schedule": "매일 21:00 KST",
     "note": "김재우·이형배·전략사업팀·정재요·전우성·배현철 Drive 루트의 모든 하위 폴더를 읽기 전용으로 재귀 조회하고 파일 생성일을 한국시간 기준으로 집계합니다."
   },
@@ -354,56 +354,56 @@
         },
         "2026-12": {
           "topicTitle": "12월 대화·프롬프트 업무 영역",
-          "topicBasisLabel": "2026-12-06 세션까지 · 프롬프트 파일 45개 · 제목 기준 자동 분류",
+          "topicBasisLabel": "2026-12-07 세션까지 · 프롬프트 파일 56개 · 제목 기준 자동 분류",
           "outputMetricLabel": "12월 결과·지원 파일",
-          "outputMetricValue": 38,
+          "outputMetricValue": 43,
           "outputMetricDetail": "날짜별 세션의 산출물 폴더 기준 · 하위 폴더와 지원 파일 포함",
           "promptTopics": [
             {
               "label": "개발 도구·제품 작업",
-              "count": 11,
+              "count": 12,
               "color": "#e85d4f",
               "description": "개발 도구 실행과 제품 기능 수정·점검을 다룬 세션입니다.",
               "examples": []
             },
             {
+              "label": "기타·미분류",
+              "count": 9,
+              "color": "#747c80",
+              "description": "현재 분류 기준과 일치하지 않는 세션의 프롬프트 파일",
+              "examples": []
+            },
+            {
               "label": "세션 보관·위키 운영",
-              "count": 6,
+              "count": 8,
               "color": "#476a6f",
               "description": "세션 백업·소급 적재와 사내 위키 운영을 점검한 세션입니다.",
               "examples": []
             },
             {
               "label": "업무 메일 점검",
-              "count": 6,
+              "count": 7,
               "color": "#6f7fd8",
               "description": "업무 메일의 신규 수집과 처리 상태를 확인한 세션입니다.",
               "examples": []
             },
             {
               "label": "AI 트렌드·산업안전 조사",
-              "count": 6,
+              "count": 7,
               "color": "#0f8b8d",
               "description": "AI 기술 동향과 산업안전 적용 사례를 조사한 세션입니다.",
               "examples": []
             },
             {
               "label": "IRIS 연구개발 공고",
-              "count": 6,
+              "count": 7,
               "color": "#c58612",
               "description": "IRIS 공고의 접수 현황과 검토 대상을 조사한 세션입니다.",
               "examples": []
             },
             {
-              "label": "기타·미분류",
-              "count": 5,
-              "color": "#747c80",
-              "description": "현재 분류 기준과 일치하지 않는 세션의 프롬프트 파일",
-              "examples": []
-            },
-            {
               "label": "GitLab 활동·노트 동기화",
-              "count": 5,
+              "count": 6,
               "color": "#5067ad",
               "description": "GitLab 변경 기록과 활동 노트의 동기화를 확인한 세션입니다.",
               "examples": []
@@ -413,8 +413,8 @@
             {
               "title": "IRIS 연구개발 공고 목록",
               "category": "IRIS 연구개발 공고",
-              "result": "IRIS_R_and_D_20261206.xlsx",
-              "summary": "2026-12-06 세션의 산출물 폴더에서 확인한 파일"
+              "result": "IRIS_R_and_D_20261207.xlsx",
+              "summary": "2026-12-07 세션의 산출물 폴더에서 확인한 파일"
             },
             {
               "title": "개발 도구·제품 작업 · 발표 자료",
@@ -426,10 +426,10 @@
         }
       },
       "inventory": {
-        "fileCount": 6005,
+        "fileCount": 6033,
         "directFileCount": 282,
-        "nestedFileCount": 5723,
-        "folderCount": 2310,
+        "nestedFileCount": 5751,
+        "folderCount": 2335,
         "maxDepth": 7,
         "metadataDateAnomalyCount": 85,
         "dailyCounts": [
@@ -1060,6 +1060,10 @@
           {
             "date": "2026-12-06",
             "count": 14
+          },
+          {
+            "date": "2026-12-07",
+            "count": 28
           }
         ]
       }
@@ -1438,10 +1442,10 @@
     }
   ],
   "totals": {
-    "files": 53405,
+    "files": 53433,
     "directFiles": 345,
-    "nestedFiles": 53060,
-    "folders": 6088,
+    "nestedFiles": 53088,
+    "folders": 6113,
     "metadataDateAnomalies": 85
   }
 }
