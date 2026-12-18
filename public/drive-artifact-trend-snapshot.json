@@ -3,9 +3,9 @@
   "source": {
     "name": "Claude Drive 날짜별 저장 파일 증감",
     "status": "정상",
-    "collectedAt": "2026-12-17-21:12 KST",
-    "generatedAt": "2026-12-17T12:12:58.674Z",
-    "period": "2026-06-23 ~ 2026-12-17",
+    "collectedAt": "2026-12-18-21:12 KST",
+    "generatedAt": "2026-12-18T12:12:05.924Z",
+    "period": "2026-06-23 ~ 2026-12-18",
     "schedule": "매일 21:00 KST",
     "note": "김재우·이형배·전략사업팀·정재요·전우성·배현철 Drive 루트의 모든 하위 폴더를 읽기 전용으로 재귀 조회하고 파일 생성일을 한국시간 기준으로 집계합니다."
   },
@@ -354,49 +354,49 @@
         },
         "2026-12": {
           "topicTitle": "12월 대화·프롬프트 업무 영역",
-          "topicBasisLabel": "2026-12-17 세션까지 · 프롬프트 파일 183개 · 제목 기준 자동 분류",
+          "topicBasisLabel": "2026-12-18 세션까지 · 프롬프트 파일 195개 · 제목 기준 자동 분류",
           "outputMetricLabel": "12월 결과·지원 파일",
-          "outputMetricValue": 175,
+          "outputMetricValue": 188,
           "outputMetricDetail": "날짜별 세션의 산출물 폴더 기준 · 하위 폴더와 지원 파일 포함",
           "promptTopics": [
             {
               "label": "개발 도구·제품 작업",
-              "count": 55,
+              "count": 60,
               "color": "#e85d4f",
               "description": "개발 도구 실행과 제품 기능 수정·점검을 다룬 세션입니다.",
               "examples": []
             },
             {
               "label": "기타·미분류",
-              "count": 44,
+              "count": 47,
               "color": "#747c80",
               "description": "현재 분류 기준과 일치하지 않는 세션의 프롬프트 파일",
               "examples": []
             },
             {
               "label": "세션 보관·위키 운영",
-              "count": 19,
+              "count": 20,
               "color": "#476a6f",
               "description": "세션 백업·소급 적재와 사내 위키 운영을 점검한 세션입니다.",
               "examples": []
             },
             {
               "label": "업무 메일 점검",
-              "count": 17,
+              "count": 18,
               "color": "#6f7fd8",
               "description": "업무 메일의 신규 수집과 처리 상태를 확인한 세션입니다.",
               "examples": []
             },
             {
               "label": "AI 트렌드·산업안전 조사",
-              "count": 17,
+              "count": 18,
               "color": "#0f8b8d",
               "description": "AI 기술 동향과 산업안전 적용 사례를 조사한 세션입니다.",
               "examples": []
             },
             {
               "label": "IRIS 연구개발 공고",
-              "count": 17,
+              "count": 18,
               "color": "#c58612",
               "description": "IRIS 공고의 접수 현황과 검토 대상을 조사한 세션입니다.",
               "examples": []
@@ -413,8 +413,8 @@
             {
               "title": "IRIS 연구개발 공고 목록",
               "category": "IRIS 연구개발 공고",
-              "result": "IRIS_R_and_D_20261217.xlsx",
-              "summary": "2026-12-17 세션의 산출물 폴더에서 확인한 파일"
+              "result": "IRIS_R_and_D_20261218.xlsx",
+              "summary": "2026-12-18 세션의 산출물 폴더에서 확인한 파일"
             },
             {
               "title": "개발 도구·제품 작업 · 발표 자료",
@@ -432,10 +432,10 @@
         }
       },
       "inventory": {
-        "fileCount": 6430,
+        "fileCount": 6468,
         "directFileCount": 282,
-        "nestedFileCount": 6148,
-        "folderCount": 2628,
+        "nestedFileCount": 6186,
+        "folderCount": 2655,
         "maxDepth": 7,
         "metadataDateAnomalyCount": 85,
         "dailyCounts": [
@@ -1110,6 +1110,10 @@
           {
             "date": "2026-12-17",
             "count": 35
+          },
+          {
+            "date": "2026-12-18",
+            "count": 38
           }
         ]
       }
@@ -1488,10 +1492,10 @@
     }
   ],
   "totals": {
-    "files": 53830,
+    "files": 53868,
     "directFiles": 345,
-    "nestedFiles": 53485,
-    "folders": 6406,
+    "nestedFiles": 53523,
+    "folders": 6433,
     "metadataDateAnomalies": 85
   }
 }
